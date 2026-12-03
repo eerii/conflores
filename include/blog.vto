@@ -41,6 +41,7 @@ tags: []
 <script>
 document.querySelectorAll(".e-content img").forEach((img) => {
   img.dataset.lightbox = img.dataset.full ?? img.src;
+  if (img.srcset) img.dataset.srcset = img.srcset;
   img.style.cursor = "pointer";
 });
 (function () {

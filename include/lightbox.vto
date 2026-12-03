@@ -21,6 +21,10 @@
 
     const img = document.createElement("img");
     img.src = item.full;
+    if (item.srcset) {
+      img.srcset = item.srcset;
+      img.sizes = "90vw";
+    }
     img.alt = item.description || "";
     wrap.appendChild(img);
 
@@ -82,6 +86,7 @@
         group.querySelectorAll("[data-lightbox]"),
         (trigger) => ({
           full: trigger.dataset.lightbox,
+          srcset: trigger.dataset.srcset,
           description: trigger.dataset.description,
           date: trigger.dataset.date,
         })
@@ -89,6 +94,7 @@
     }
     return [{
       full: el.dataset.lightbox,
+      srcset: el.dataset.srcset,
       description: el.dataset.description,
       date: el.dataset.date,
     }];

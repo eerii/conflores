@@ -8,7 +8,7 @@ const OUTPUT_URL = "/_images";
 const MANIFEST = join(OUTPUT_DIR, "manifest.json");
 const RASTER = new Set([".jpg", ".jpeg", ".png", ".webp"]);
 const PROFILES = [
-  { dir: "assets/food", widths: [400, 2000], quality: 82 },
+  { dir: "assets/food", widths: [400, 800, 1200, 2000], quality: 82 },
   { dir: "assets/images", widths: [400, 800, 1200], quality: 80 },
 ];
 
@@ -36,8 +36,8 @@ function slug(path) {
   return `${clean}-${hash}`;
 }
 
-async function isFresh(path, entry) {
-  if (!entry) return false;
+async function isFresh(path, entry, profile) {
+  if (!entry || entry.profile !== profile) return false;
   const source = await stat(path);
   for (const variant of entry.variants) {
     try {
@@ -73,7 +73,7 @@ async function generate(path, widths, quality) {
     });
   }
 
-  return { width, height, variants };
+  return { profile: widths.join(","), width, height, variants };
 }
 
 let previous = {};
@@ -89,7 +89,7 @@ const manifest = {};
 for (const profile of PROFILES) {
   for (const path of await walk(profile.dir)) {
     const url = `/${relative("assets", path)}`;
-    manifest[url] = await isFresh(path, previous[url])
+    manifest[url] = await isFresh(path, previous[url], profile.widths.join(","))
       ? previous[url]
       : await generate(path, profile.widths, profile.quality);
   }

@@ -61,5 +61,11 @@ export default function (config) {
     if (media.length > 0) {
       data.media = media;
     }
+
+    const firstImage = doc.querySelector("img:not(.no-index)");
+    const source = firstImage?.getAttribute("data-full") ?? firstImage?.getAttribute("src");
+    if (source?.startsWith("/")) {
+      data.ogImage = source;
+    }
   });
 }

@@ -74,7 +74,7 @@ before: |
       <a
         class="food-card"
         href="{{ item.full }}"
-        data-lightbox="{{ item.full }}"
+        data-lightbox="{{ item.full }}" data-srcset="{{ item.fullSrcset }}"
         data-description="{{ item.description }}"
         data-date="{{ item.date.toDateString() }}"
       >

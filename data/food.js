@@ -129,12 +129,16 @@ export default async function () {
     .filter((item) => !item.draft);
 
   for (const item of photoItems) {
-    const image = imageFor(item.src);
-    const thumb = image?.variants[0];
+    const variants = imageFor(item.src)?.variants ?? [];
+    const thumb = variants[0];
     item.thumb = thumb?.url ?? item.src;
     item.thumbWidth = thumb?.width;
     item.thumbHeight = thumb?.height;
-    item.full = image?.variants.at(-1).url ?? item.src;
+    item.full = variants.at(-1)?.url ?? item.src;
+    item.fullSrcset = variants
+      .filter((variant) => variant.width >= 800)
+      .map((variant) => `${variant.url} ${variant.width}w`)
+      .join(", ");
   }
 
   const allItems = [...photoItems, ...foodNotes].sort(
