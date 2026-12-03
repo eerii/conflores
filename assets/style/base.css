@@ -8,9 +8,9 @@
   --bg: #f7f8f6;
   --primary: #83b86e;
   --primary-dark: #45633a;
-  --secondary: #aebbc1;
+  --secondary: #5f6f77;
   --accent: #b698dc;
-  --accent-dark: #9269c9;
+  --accent-dark: #7d55b8;
 
   --spacing: 1.2rem;
   --line-width: 0.1em;
@@ -75,12 +75,6 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
 }
 
-@media (min-width: 768px) {
-  p {
-    text-align: justify;
-  }
-}
-
 a {
   color: var(--primary-dark);
   text-decoration-color: hsl(from var(--accent) h s 90);
@@ -131,4 +125,33 @@ th, td {
 
 @view-transition {
   navigation: auto;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  left: var(--spacing);
+  top: var(--spacing);
+  z-index: 100;
+  background: var(--bg);
+  padding: 0.5rem;
+  border: 2px solid var(--primary-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  :root {
+    scroll-behavior: auto;
+  }
 }

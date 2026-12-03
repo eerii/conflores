@@ -3,14 +3,13 @@
 import process from "node:process";
 import markdown_it from "markdown-it";
 import markdown_it_attrs from "markdown-it-attrs";
-import thumb from "./thumb.js";
+import { responsiveImages } from "./images.js";
 
 export function md() {
   return markdown_it({
     html: true,
     linkify: true,
-  }).use(markdown_it_attrs);
-  // TODO: Add plugins
+  }).use(markdown_it_attrs).use(responsiveImages);
 }
 
 export default function (config) {
@@ -44,7 +43,7 @@ export default function (config) {
       );
       if (filtered.length > 0) {
         data.excerpts = filtered.map((p) => p.innerHTML);
-        data.excerpt = filtered[0].textContent;
+        data.excerpt = filtered[0].textContent.replace(/\s+/g, " ").trim();
       }
     }
 
@@ -52,14 +51,6 @@ export default function (config) {
     const media = [];
 
     for (const img of doc.querySelectorAll("img:not(.no-index)")) {
-      const src = img.getAttribute("src");
-      if (src && !src.startsWith("http")) {
-        try {
-          const filePath = `assets${src}`;
-          const slug = src.replace(/^\/images\//, "").replace(/\.[^.]+$/, "").replace(/\//g, "-");
-          img.setAttribute("src", await thumb(filePath, slug, "build/_media-thumbs", "/_media-thumbs"));
-        } catch { /* keep original src */ }
-      }
       media.push(img.outerHTML);
     }
 

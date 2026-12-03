@@ -35,7 +35,7 @@
   background-color: var(--accent);
 }
 
-.chip[aria-current="true"] {
+.chip[aria-current="page"] {
   background-color: var(--accent);
 }
 
@@ -43,7 +43,7 @@
   border-color: var(--primary-dark);
 }
 
-.chip.z-primary[aria-current="true"],
+.chip.z-primary[aria-current="page"],
 .chip.z-primary:hover {
   background-color: var(--primary-dark);
   color: var(--bg);
@@ -81,12 +81,12 @@
   &:hover {
     background-color: var(--accent);
   }
-  &[aria-current="true"] {
+  &[aria-current="page"] {
     background-color: var(--accent);
   }
   &.z-first {
     border-color: var(--primary-dark) !important;
-    &[aria-current="true"], &:hover {
+    &[aria-current="page"], &:hover {
       background-color: var(--primary-dark) !important;
       color: var(--bg);
     }
@@ -209,6 +209,7 @@
 
   img {
     display: inline;
+    width: auto;
     height: 8rem;
     margin: 0;
   }
@@ -229,7 +230,6 @@
 }
 
 .z-draft {
-  display: none;
   opacity: 0.5;
   background-color: #eeeeee;
 }

@@ -2,7 +2,7 @@
   <ul>
     {{ for chip of chips }}
       <li>
-        <a class="chip{{ chip.primary ? ' z-primary' : '' }}"{{ chip.current ? ' aria-current="true"' : '' }} href="{{ chip.url }}">
+        <a class="chip{{ chip.primary ? ' z-primary' : '' }}"{{ chip.current ? ' aria-current="page"' : '' }} href="{{ chip.url }}">
           {{ chip.name }}
         </a>
       </li>

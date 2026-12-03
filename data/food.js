@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import thumb from "../config/thumb.js";
+import { imageFor, thumbFor } from "../config/images.js";
 
 const FOOD_DIR = "assets/food";
 const NOTES_DIR = "blog/notes";
@@ -12,7 +12,7 @@ function slugToDescription(slug) {
 
 function parseFilename(filename) {
   const match = filename.match(
-    /^(\d{4}-\d{2}-\d{2})-(.+)\.(webp|jpg|jpeg|png|avif|gif)$/i,
+    /^(\d{4}-\d{2}-\d{2})[-\s](.+)\.(webp|jpg|jpeg|png|avif|gif)$/i,
   );
   if (!match) return null;
   const [, dateStr, slug] = match;
@@ -95,16 +95,16 @@ export default async function () {
     if (!match) continue;
     const [, dateStr, slug] = match;
 
-    const images = extractImages(body);
+    const sources = extractImages(body);
     claimedSlugs.add(slug);
 
     foodNotes.push({
       type: "note",
       slug,
-      date: new Date(dateStr + 'T00:00:00'),
+      date: new Date(dateStr + "T00:00:00"),
       description: slugToDescription(slug),
-      thumbnail: images[0] || null,
-      images,
+      thumbnail: sources.length > 0 ? thumbFor(sources[0]) : null,
+      images: sources.map(thumbFor),
       tags: data.tags.filter((t) => t !== "food"),
       url: `/blog/notes/${dateStr}-${slug}/`,
     });
@@ -129,13 +129,12 @@ export default async function () {
     .filter((item) => !item.draft);
 
   for (const item of photoItems) {
-    try {
-      const filePath = join(FOOD_DIR, item.src.replace(/^\/food\//, ""));
-      item.thumb = await thumb(filePath, item.slug, "build/_food-thumbs", "/_food-thumbs");
-    } catch (e) {
-      console.error("Failed to generate thumbnail for:", item.src, e);
-      item.thumb = item.src;
-    }
+    const image = imageFor(item.src);
+    const thumb = image?.variants[0];
+    item.thumb = thumb?.url ?? item.src;
+    item.thumbWidth = thumb?.width;
+    item.thumbHeight = thumb?.height;
+    item.full = image?.variants.at(-1).url ?? item.src;
   }
 
   const allItems = [...photoItems, ...foodNotes].sort(

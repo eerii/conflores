@@ -1,6 +1,5 @@
 // @ts-nocheck no type definitions
 
-// import inclusive_lang from "@11ty/eleventy-plugin-inclusive-language";
 import { RenderPlugin } from "@11ty/eleventy";
 import RssPlugin from "@11ty/eleventy-plugin-rss";
 import HighlightPlugin from "@11ty/eleventy-plugin-syntaxhighlight";
@@ -37,6 +36,4 @@ export default function (config) {
 
   // Atom Feeds, see atom.njk for an example
   config.addPlugin(RssPlugin);
-
-  // config.addPlugin(inclusive_lang);
 }

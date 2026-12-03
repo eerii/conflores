@@ -37,6 +37,7 @@ img, pre {
 }
 
 img {
+  height: auto;
   max-height: 36rem;
   max-width: min(32rem, 100%);
 }

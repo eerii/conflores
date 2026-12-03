@@ -23,7 +23,7 @@ before: |
   {{ set z_note = note ? " z-note" : "" }}
   {{ set z_draft = post.data.draft ? " z-draft" : "" }}
   {{ set z_highlight = post.data.highlight ? " z-highlight" : "" }}
-  <article class="h-entry column{{ z_note }}{{ z_draft }}{{ z_highlight }}" tabindex=0>
+  <article class="h-entry column{{ z_note }}{{ z_draft }}{{ z_highlight }}">
     {{ if post.data.title }}
       <h2 class="p-name" data-flower="{{ flower[i % flower.length] }}">
         <a class="u-url" href="{{ post.url }}">
@@ -51,7 +51,7 @@ before: |
       <p class="p-summary">{{ post.data.excerpt }}</p>
     {{ /if }}
     <span>
-      <time class="dt-published">{{ post.date.toDateString() }}</time>
+      <time class="dt-published" datetime="{{ post.date.toISOString().slice(0, 10) }}">{{ post.date.toDateString() }}</time>
       ·
       {{ for tag of post.data.tags }}
         <a class="p-category" href="/tags/{{ tag }}">{{ tag }}</a>
@@ -75,8 +75,8 @@ before: |
       <h2><a href="/food">food from plants</a></h2>
       <div class="z-food-images">
         {{ for item of foodImages }}
-          <a href="/food" class="z-food-thumb" data-lightbox="{{ item.src }}" data-description="{{ item.description }}" data-date="{{ item.date.toDateString() }}">
-            <img src="{{ item.thumb ?? item.src }}" alt="{{ item.description }}" loading="lazy">
+          <a href="/food" class="z-food-thumb" data-lightbox="{{ item.full }}" data-description="{{ item.description }}" data-date="{{ item.date.toDateString() }}">
+            <img src="{{ item.thumb ?? item.src }}" alt="{{ item.description }}" width="{{ item.thumbWidth }}" height="{{ item.thumbHeight }}" loading="lazy">
           </a>
         {{ /for }}
       </div>

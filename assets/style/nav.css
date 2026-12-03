@@ -29,6 +29,7 @@ header {
     img {
       display: inline;
       border: none;
+      width: auto;
       height: 1em;
     }
   }

@@ -1,18 +1,20 @@
 {
   "tasks": {
-    "build": "deno --allow-all npm:@11ty/eleventy",
-    "dev": "deno --allow-all npm:@11ty/eleventy --serve"
+    "build": "deno task images && deno --allow-all npm:@11ty/eleventy && deno task css",
+    "dev": "deno task images && deno --allow-all npm:@11ty/eleventy --serve",
+    "images": "deno run --allow-all scripts/images.js",
+    "css": "deno run --allow-read --allow-write scripts/css.js",
+    "check": "deno run --allow-read scripts/check-links.js"
   },
   "imports": {
-    "@11ty/eleventy": "npm:@11ty/eleventy@^3.1.5",
-    "@11ty/eleventy-plugin-inclusive-language": "npm:@11ty/eleventy-plugin-inclusive-language@^1.0.3",
-    "@11ty/eleventy-plugin-rss": "npm:@11ty/eleventy-plugin-rss@^2.0.4",
+    "@11ty/eleventy": "npm:@11ty/eleventy@^3.1.8",
+    "@11ty/eleventy-plugin-rss": "npm:@11ty/eleventy-plugin-rss@^3.1.0",
     "@11ty/eleventy-plugin-syntaxhighlight": "npm:@11ty/eleventy-plugin-syntaxhighlight@^5.0.2",
-    "@b-fuze/deno-dom": "jsr:@b-fuze/deno-dom@^0.1.56",
-    "@11ty/eleventy-img": "npm:@11ty/eleventy-img@^6.0.0",
-    "eleventy-plugin-vento": "npm:eleventy-plugin-vento@^5.4.3",
-    "markdown-it": "npm:markdown-it@^14.2.0",
-    "markdown-it-attrs": "npm:markdown-it-attrs@^4.5.0"
+    "@b-fuze/deno-dom": "jsr:@b-fuze/deno-dom@~0.1.56",
+    "eleventy-plugin-vento": "npm:eleventy-plugin-vento@^7.0.3",
+    "markdown-it": "npm:markdown-it@^15.0.3",
+    "markdown-it-attrs": "npm:markdown-it-attrs@^5.0.1",
+    "sharp": "npm:sharp@~0.35.5"
   },
   "compilerOptions": {
     "checkJs": true

@@ -248,6 +248,12 @@ main.food-page {
   position: relative;
 }
 
+.food-stack-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
 .food-stack .stack-img {
   width: 100%;
   height: auto;

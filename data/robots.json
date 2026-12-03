@@ -8,6 +8,8 @@
   "Bytespider",
   "CCBot",
   "ChatGPT-User",
+  "Claude-SearchBot",
+  "Claude-User",
   "Claude-Web",
   "ClaudeBot",
   "cohere-ai",
@@ -27,10 +29,12 @@
   "ISSCyberRiskCrawler",
   "Meta-ExternalAgent",
   "Meta-ExternalFetcher",
+  "MistralAI-User",
   "OAI-SearchBot",
   "omgili",
   "omgilibot",
   "PanguBot",
+  "Perplexity-User",
   "PerplexityBot",
   "PetalBot",
   "Scrapy",
@@ -39,4 +43,3 @@
   "Webzio-Extended",
   "YouBot"
 ]
-

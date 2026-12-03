@@ -3,8 +3,8 @@
   "permalink": "web-platform.xml",
   "eleventyExcludeFromCollections": true,
   "metadata": {
-    "title": "conflores",
-    "description": "a tiny technical blog.",
+    "title": "conflores - web platform",
+    "description": "web platform posts from conflores.",
     "language": "en",
     "base": "https://conflor.es",
     "author": {
@@ -20,18 +20,25 @@
   <subtitle>{{ metadata.description }}</subtitle>
   <link href="{{ permalink | htmlBaseUrl(metadata.base) }}" rel="self" />
   <link href="{{ metadata.base | addPathPrefixToFullUrl }}" />
-  <updated>{{ collections["web-platform"] | getNewestCollectionItemDate | dateToRfc3339 }}</updated>
-  <id>{{ metadata.base | addPathPrefixToFullUrl }}</id>
+  <updated>{{ collections.webPlatformPosts | getNewestCollectionItemDate | dateToRfc3339 }}</updated>
+  <id>https://conflor.es/web-platform.xml</id>
   <author>
     <name>{{ metadata.author.name }}</name>
   </author>
-  {%- for post in collections["web-platform"] | reverse %}
+  {%- for post in collections.webPlatformPosts | reverse %}
   {%- set absolutePostUrl %}{{ post.url | htmlBaseUrl(metadata.base) }}{% endset %}
   <entry>
-    <title>{{ post.data.title }}</title>
+    <title>{{ post.data.title | escape }}</title>
     <link href="{{ absolutePostUrl }}" />
+    <published>{{ post.date | dateToRfc3339 }}</published>
     <updated>{{ post.date | dateToRfc3339 }}</updated>
     <id>{{ absolutePostUrl }}</id>
+    {%- for tag in post.data.tags %}
+    <category term="{{ tag }}" />
+    {%- endfor %}
+    {%- if post.data.excerpt %}
+    <summary type="text">{{ post.data.excerpt | escape }}</summary>
+    {%- endif %}
     <content type="html">{{ post.content | renderTransforms(post.data.page, metadata.base) }}</content>
   </entry>
   {%- endfor %}

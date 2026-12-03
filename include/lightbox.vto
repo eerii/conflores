@@ -1,4 +1,4 @@
-<dialog class="food-lightbox"></dialog>
+<dialog class="food-lightbox" aria-label="Image viewer"></dialog>
 
 <script>
 (function () {
@@ -26,6 +26,7 @@
 
     const closeBtn = document.createElement("button");
     closeBtn.className = "lightbox-close";
+    closeBtn.setAttribute("aria-label", "Close");
     closeBtn.textContent = "×";
     closeBtn.addEventListener("click", () => dialog.close());
     wrap.appendChild(closeBtn);

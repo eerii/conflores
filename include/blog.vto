@@ -8,7 +8,7 @@ tags: []
 {{ if title }}
   <h1 class="p-name">{{ title }}</h1>
 {{ /if }}
-<time class="dt-published">{{ page.date.toDateString() }}</time>
+<time class="dt-published" datetime="{{ page.date.toISOString().slice(0, 10) }}">{{ page.date.toDateString() }}</time>
 
 {{ if mention }}
   <p>In reply to <a class="u-in-reply-to" href="{{ mention }}">{{ mention }}</a></p>
@@ -30,11 +30,8 @@ tags: []
 <div class="fill"></div>
 
 <div class="metadata" hidden>
-  {{ if mastodon }}
-    <a class="u-syndicaton" href="{{ mastodon |> url }}">mastodon</a>
-  {{ /if }}
   <a class="u-url" href="{{ page.url |> url }}">{{ site.title }}</a>
-  <a class="p-author" rel="author" href="{{ page.url |> url }}">eri</a>
+  <a class="p-author h-card" rel="author" href="/">eri</a>
 </div>
 
 <div id="webmentions"></div>
@@ -43,7 +40,7 @@ tags: []
 
 <script>
 document.querySelectorAll(".e-content img").forEach((img) => {
-  img.dataset.lightbox = img.src;
+  img.dataset.lightbox = img.dataset.full ?? img.src;
   img.style.cursor = "pointer";
 });
 (function () {

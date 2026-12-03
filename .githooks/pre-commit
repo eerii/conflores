@@ -1,0 +1,4 @@
+#!/bin/sh
+set -e
+deno task --frozen-lockfile build
+deno task check

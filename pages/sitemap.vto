@@ -4,10 +4,26 @@ eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    {{ for page of collections.all }}
+    {{ for item of collections.all }}
+    {{ if item.url }}
     <url>
-        <loc>https://conflor.es{{ page.url }}</loc>
-        <lastmod>{{ page.date.toISOString() }}</lastmod>
+        <loc>https://conflor.es{{ item.url }}</loc>
     </url>
+    {{ /if }}
+    {{ /for }}
+    <url>
+        <loc>https://conflor.es/games/</loc>
+    </url>
+    {{ for category of food.allCategories }}
+    <url>
+        <loc>https://conflor.es/food/{{ category.url }}</loc>
+    </url>
+    {{ /for }}
+    {{ for tag of Object.keys(collections) }}
+    {{ if tag !== "all" && tag !== "both" }}
+    <url>
+        <loc>https://conflor.es/tags/{{ tag }}/</loc>
+    </url>
+    {{ /if }}
     {{ /for }}
 </urlset>

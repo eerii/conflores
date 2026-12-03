@@ -27,31 +27,33 @@ before: |
 
     {{ if item.type === 'note' }}
       {{ if item.images?.length > 1 }}
-        <a class="food-card z-accent food-stack" href="{{ item.url }}">
-          {{ set imgIdx = 0 }}
-          {{ for img of item.images }}
-            <img
-              src="{{ img }}"
-              alt="{{ item.description }}"
-              loading="{{ imgIdx === 0 ? 'eager' : 'lazy' }}"
-              class="stack-img{{ imgIdx !== 0 ? ' stack-img-hidden' : '' }}"
-            >
-            {{ set imgIdx = imgIdx + 1 }}
-          {{ /for }}
+        <div class="food-card z-accent food-stack">
+          <a class="food-stack-link" href="{{ item.url }}">
+            {{ set imgIdx = 0 }}
+            {{ for img of item.images }}
+              <img
+                src="{{ img }}"
+                alt="{{ item.description }}"
+                loading="{{ imgIdx === 0 ? 'eager' : 'lazy' }}"
+                class="stack-img{{ imgIdx !== 0 ? ' stack-img-hidden' : '' }}"
+              >
+              {{ set imgIdx = imgIdx + 1 }}
+            {{ /for }}
+            <span class="card-info">
+              <span class="card-desc">{{ item.description }}</span>
+              <span class="card-tags">
+                {{ for tag of item.tags }}
+                  <span class="card-tag">{{ tag }}</span>
+                {{ /for }}
+              </span>
+              <time class="card-date">{{ item.date.toDateString() }}</time>
+            </span>
+          </a>
           <span class="stack-arrows">
             <button class="stack-arrow stack-prev" aria-label="Previous image"></button>
             <button class="stack-arrow stack-next" aria-label="Next image"></button>
           </span>
-          <span class="card-info">
-            <span class="card-desc">{{ item.description }}</span>
-            <span class="card-tags">
-              {{ for tag of item.tags }}
-                <span class="card-tag">{{ tag }}</span>
-              {{ /for }}
-            </span>
-            <time class="card-date">{{ item.date.toDateString() }}</time>
-          </span>
-        </a>
+        </div>
       {{ else }}
         <a class="food-card z-accent" href="{{ item.url }}">
           {{ if item.thumbnail }}
@@ -69,18 +71,19 @@ before: |
         </a>
       {{ /if }}
     {{ else }}
-      <button
+      <a
         class="food-card"
-        data-lightbox="{{ item.src }}"
+        href="{{ item.full }}"
+        data-lightbox="{{ item.full }}"
         data-description="{{ item.description }}"
         data-date="{{ item.date.toDateString() }}"
       >
-        <img src="{{ item.thumb ?? item.src }}" alt="{{ item.description }}" loading="lazy">
+        <img src="{{ item.thumb ?? item.src }}" alt="{{ item.description }}" width="{{ item.thumbWidth }}" height="{{ item.thumbHeight }}" loading="lazy">
         <span class="card-info">
           <span class="card-desc">{{ item.description }}</span>
           <time class="card-date">{{ item.date.toDateString() }}</time>
         </span>
-      </button>
+      </a>
     {{ /if }}
   {{ /for }}
 </div>
